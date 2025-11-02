@@ -63,7 +63,6 @@ export function NumberInput({
         className="
           w-full px-3 py-2 text-sm
           bg-[#1a1a1a]
-          border border-[#2a2a2a]
           rounded-md
           text-white
           placeholder-gray-600

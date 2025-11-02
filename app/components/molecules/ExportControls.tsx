@@ -54,7 +54,7 @@ export function ExportControls() {
           onClick={handleDownloadJSON}
           className="
             w-full flex items-center justify-center gap-2 p-3
-            bg-[#1a1a1a] hover:bg-[#2a2a2a] border border-[#2a2a2a]
+            bg-[#1a1a1a] hover:bg-[#444444] border border-[#444444]
             text-white rounded-lg font-medium
             focus:outline-none focus:ring-1 focus:ring-gray-500
             transition-colors

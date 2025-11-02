@@ -19,7 +19,7 @@ export default function TablePage() {
             <nav className="border-b border-[#1a1a1a] p-2">
               <button
                 onClick={() => setIsExpanded(false)}
-                className="p-2 rounded bg-[#1a1a1a] text-white hover:bg-[#2a2a2a] transition-colors"
+                className="p-2 rounded bg-[#1a1a1a] text-white hover:bg-[#444444] transition-colors"
                 title="Show controls"
               >
                 <Table size={20} />
@@ -43,7 +43,7 @@ export default function TablePage() {
           </Panel>
 
           {/* Resize handle */}
-          <PanelResizeHandle className="w-1 bg-[#1a1a1a] hover:bg-[#2a2a2a] transition-colors cursor-col-resize relative">
+          <PanelResizeHandle className="w-1 bg-[#1a1a1a] hover:bg-[#444444] transition-colors cursor-col-resize relative">
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1 h-8 flex flex-col justify-center items-center gap-0.5">
               <div className="w-1 h-1 bg-gray-500 rounded-full"></div>
               <div className="w-1 h-1 bg-gray-500 rounded-full"></div>

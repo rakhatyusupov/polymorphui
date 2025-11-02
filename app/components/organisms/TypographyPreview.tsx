@@ -42,7 +42,7 @@ export function TypographyPreview({ isExpanded, onToggleExpand }: TypographyPrev
                   className={`
                     p-2 rounded-md transition-all
                     ${activeBreakpoint === bp
-                      ? 'bg-[#2a2a2a] text-white'
+                      ? 'bg-[#444444] text-white'
                       : 'text-gray-500 hover:text-gray-300'
                     }
                   `}

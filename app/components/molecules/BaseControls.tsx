@@ -53,7 +53,7 @@ export function BaseControls() {
   };
 
   return (
-    <div ref={panScrollRef} className="p-3 h-full overflow-x-auto hide-scrollbar bg-[#2c2c2c]">
+    <div ref={panScrollRef} className="p-3 h-full overflow-x-auto hide-scrollbar ">
       <div className="flex gap-2 min-w-max">
         {/* Active breakpoints in strict order */}
         {ORDERED_BREAKPOINTS.filter(bp => activeBreakpoints.includes(bp)).map((bp) => {
@@ -66,29 +66,33 @@ export function BaseControls() {
               className="flex-shrink-0"
             >
               {/* Header */}
-              <div 
+                <div 
                 className="flex items-center justify-between mb-2 p-3 bg-[#1a1a1a] rounded-lg shadow-[0px_1px_4px_0px_rgba(12,12,13,0.05)] h-11 cursor-context-menu"
                 onContextMenu={(e) => handleContextMenu(e, bp)}
-              >
+                >
                 <div className="flex items-center gap-2">
                   <Icon size={16} className="text-white" />
                   <input
-                    type="text"
-                    defaultValue={DEFAULT_BREAKPOINTS[bp].label}
-                    className="text-sm font-normal leading-5 text-white bg-transparent border-none outline-none"
+                  type="text"
+                  defaultValue={DEFAULT_BREAKPOINTS[bp].label}
+                  // size makes the input hug its content; remove flex-grow so it doesn't expand
+                  size={Math.max(1, DEFAULT_BREAKPOINTS[bp].label.length)}
+                  className="text-sm font-normal leading-5 text-white bg-transparent border-none outline-none"
+                  style={{ width: 'auto' }}
                   />
                 </div>
                 <input
                   type="number"
                   defaultValue={DEFAULT_BREAKPOINTS[bp].widthPx}
-                  className="w-20 px-2 py-1 text-xs border-none rounded text-white text-right"
-                  style={{ backgroundColor: '#444444' }}
+                  size={String(DEFAULT_BREAKPOINTS[bp].widthPx).length}
+                  className="px-2 py-1 text-xs border-none rounded text-white text-right"
+                  style={{ backgroundColor: '#444444', width: 'auto' }}
                   readOnly
                 />
-              </div>
+                </div>
               
               {/* Body card */}
-              <div className="p-3 bg-[#1f1f1f] rounded-lg shadow-[0px_1px_4px_0px_rgba(12,12,13,0.05)] inline-flex flex-col justify-start items-start gap-2">
+              <div className="p-3 bg-[#2C2C2C] rounded-lg shadow-[0px_1px_4px_0px_rgba(12,12,13,0.05)] inline-flex flex-col justify-start items-start gap-2 w-full">
                 <div className="self-stretch inline-flex justify-start items-center gap-2">
                   <input
                     type="text"
@@ -100,7 +104,7 @@ export function BaseControls() {
                 <div className="self-stretch flex flex-col justify-start items-start gap-1 pl-4">
                   {/* Font Size */}
                   <div className="self-stretch inline-flex justify-start items-start gap-1">
-                    <div className="flex-1 p-1 bg-[#2a2a2a] rounded inline-flex items-center gap-2 relative">
+                    <div className="flex-1 p-1 bg-[#444444] rounded inline-flex items-center gap-2 relative">
                       <div className="w-4 h-4 text-gray-400 ml-1">
                         <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path d="M4 7C4 6.06812 4 5.60218 4.15224 5.23463C4.35523 4.74458 4.74458 4.35523 5.23463 4.15224C5.60218 4 6.06812 4 7 4H17C17.9319 4 18.3978 4 18.7654 4.15224C19.2554 4.35523 19.6448 4.74458 19.8478 5.23463C20 5.60218 20 6.06812 20 7M9 20H15M12 4V20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -117,7 +121,7 @@ export function BaseControls() {
                       />
                     </div>
                     <div
-                      className="w-11 h-full p-1 bg-[#2a2a2a] rounded flex items-center justify-center text-white text-sm cursor-pointer"
+                      className="w-11 h-full p-1 bg-[#444444] rounded flex items-center justify-center text-white text-sm cursor-pointer"
                       onClick={(e) => {
                         const select = e.currentTarget.querySelector('select');
                         select?.focus();
@@ -139,7 +143,7 @@ export function BaseControls() {
                   
                   {/* Line Height */}
                   <div className="self-stretch inline-flex justify-start items-start gap-1">
-                    <div className="flex-1 p-1 bg-[#2a2a2a] rounded inline-flex items-center gap-2 relative">
+                    <div className="flex-1 p-1 bg-[#444444] rounded inline-flex items-center gap-2 relative">
                       <div className="w-4 h-4 text-gray-400 ml-1">
                         <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path d="M9 13H15M7 17L11.2717 7.60224C11.5031 7.09323 11.6188 6.83872 11.7791 6.75976C11.9184 6.69115 12.0816 6.69115 12.2209 6.75976C12.3812 6.83872 12.4969 7.09323 12.7283 7.60224L17 17M21 21H3M21 3H3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -156,7 +160,7 @@ export function BaseControls() {
                       />
                     </div>
                     <div
-                      className="w-11 h-full p-1 bg-[#2a2a2a] rounded flex items-center justify-center text-white text-sm cursor-pointer"
+                      className="w-11 h-full p-1 bg-[#444444] rounded flex items-center justify-center text-white text-sm cursor-pointer"
                       onClick={(e) => {
                         const select = e.currentTarget.querySelector('select');
                         select?.focus();
@@ -187,21 +191,21 @@ export function BaseControls() {
             <div className="relative">
               <button
                 onClick={() => setShowAddMenu(!showAddMenu)}
-                className="w-11 h-11 p-2 bg-[#1f1f1f] rounded-lg shadow-[0px_1px_4px_0px_rgba(12,12,13,0.05)] inline-flex flex-col justify-center items-center gap-2 overflow-hidden hover:bg-[#2a2a2a] transition-colors"
+                className="w-11 h-11 p-2 bg-[#1f1f1f] rounded-lg shadow-[0px_1px_4px_0px_rgba(12,12,13,0.05)] inline-flex flex-col justify-center items-center gap-2 overflow-hidden hover:bg-[#444444] transition-colors"
               >
                 <Plus size={24} weight="regular" className="text-white" />
               </button>
               
               {/* Add menu */}
               {showAddMenu && (
-                <div className="absolute top-full left-0 mt-2 bg-[#1a1a1a] border border-[#2a2a2a] rounded-lg shadow-lg z-10 min-w-[150px]">
+                <div className="absolute top-full left-0 mt-2 bg-[#1a1a1a] border border-[#444444] rounded-lg shadow-lg z-10 min-w-[150px]">
                   {availableBreakpoints.map((opt) => {
                     const Icon = BREAKPOINT_ICONS[opt.id];
                     return (
                       <button
                         key={opt.id}
                         onClick={() => handleAddBreakpoint(opt.id)}
-                        className="w-full flex items-center gap-2 px-4 py-2 hover:bg-[#2a2a2a] text-white text-sm"
+                        className="w-full flex items-center gap-2 px-4 py-2 hover:bg-[#444444] text-white text-sm"
                       >
                         <Icon size={16} />
                         {opt.label}
@@ -223,7 +227,7 @@ export function BaseControls() {
             onClick={() => setContextMenu(null)}
           />
           <div
-            className="fixed bg-[#1a1a1a] border border-[#2a2a2a] rounded-lg shadow-lg z-30 min-w-[120px]"
+            className="fixed bg-[#1a1a1a] border border-[#444444] rounded-lg shadow-lg z-30 min-w-[120px]"
             style={{ left: contextMenu.x, top: contextMenu.y }}
           >
             <button
@@ -231,7 +235,7 @@ export function BaseControls() {
                 resetBreakpoint(contextMenu.bp);
                 setContextMenu(null);
               }}
-              className="w-full px-4 py-2 hover:bg-[#2a2a2a] text-white text-sm text-left rounded-t-lg"
+              className="w-full px-4 py-2 hover:bg-[#444444] text-white text-sm text-left rounded-t-lg"
             >
               Reset
             </button>
@@ -240,7 +244,7 @@ export function BaseControls() {
                 removeBreakpoint(contextMenu.bp);
                 setContextMenu(null);
               }}
-              className="w-full px-4 py-2 hover:bg-[#2a2a2a] text-red-400 text-sm text-left rounded-b-lg"
+              className="w-full px-4 py-2 hover:bg-[#444444] text-red-400 text-sm text-left rounded-b-lg"
             >
               Delete
             </button>

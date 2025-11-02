@@ -38,7 +38,7 @@ export function TextStylesList() {
   return (
     <div className="p-6 space-y-6">
       {/* Add new style */}
-      <div className="rounded-lg border border-dashed border-[#2a2a2a] p-4">
+      <div className="rounded-lg border border-dashed border-[#444444] p-4">
         <div className="flex gap-2">
           <input
             type="text"
@@ -47,7 +47,7 @@ export function TextStylesList() {
             placeholder="Style name (e.g., Heading 1)"
             className="
               flex-1 px-3 py-2 text-sm
-              bg-[#1a1a1a] border border-[#2a2a2a]
+              bg-[#1a1a1a] border border-[#444444]
               rounded-md text-white
               placeholder-gray-600
               focus:outline-none focus:ring-1 focus:ring-gray-500
@@ -58,7 +58,7 @@ export function TextStylesList() {
             onClick={handleAddStyle}
             disabled={!newStyleName.trim()}
             className="
-              px-3 py-2 bg-white hover:bg-gray-200 disabled:bg-[#2a2a2a]
+              px-3 py-2 bg-white hover:bg-gray-200 disabled:bg-[#444444]
               text-black disabled:text-gray-700
               rounded-md text-sm font-medium
               focus:outline-none focus:ring-1 focus:ring-gray-500
@@ -170,7 +170,7 @@ function StyleItem({
               placeholder="Describe where this style is used..."
               className="
                 w-full px-3 py-2 text-sm
-                bg-[#1a1a1a] border border-[#2a2a2a]
+                bg-[#1a1a1a] border border-[#444444]
                 rounded-md text-white
                 placeholder-gray-600
                 focus:outline-none focus:ring-1 focus:ring-gray-500
@@ -200,7 +200,7 @@ function StyleItem({
                 onChange={(e) => onUpdate({ maxWidthUnit: e.target.value as 'px' | 'vw' | '%' })}
                 className="
                   px-3 py-2 text-sm
-                  bg-[#1a1a1a] border border-[#2a2a2a]
+                  bg-[#1a1a1a] border border-[#444444]
                   rounded-md text-white
                   focus:outline-none focus:ring-1 focus:ring-gray-500
                 "
