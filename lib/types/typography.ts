@@ -32,7 +32,12 @@ export type TextStyle = {
 // Main typography document structure
 export type TypographyDoc = {
   breakpoints: Record<BreakpointId, { label: string; widthPx: number }>;
-  base: Record<BreakpointId, { sizePx: Px; lineHeightPct: number }>;
+  base: Record<BreakpointId, { 
+    sizePx: Px; 
+    sizeUnit?: 'px' | 'rem' | 'em' | '%';
+    lineHeightPct: number;
+    lineHeightUnit?: 'px' | 'rem' | 'em' | '%';
+  }>;
   styles: TextStyle[]; // list order = UI order
   presets: Array<{ id: string; name: string; ratio: number }>;
 };
