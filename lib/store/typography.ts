@@ -1,0 +1,165 @@
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+import { persist, createJSONStorage } from 'zustand/middleware';
+import { 
+  TypographyDoc, 
+  TextStyle, 
+  BreakpointId, 
+  DEFAULT_TYPOGRAPHY_DOC,
+  Px,
+  Ratio 
+} from '../types/typography';
+
+export interface TypographyState {
+  doc: TypographyDoc;
+  
+  // Actions for base settings
+  updateBaseSize: (breakpoint: BreakpointId, sizePx: Px) => void;
+  updateBaseLineHeight: (breakpoint: BreakpointId, lineHeightPct: number) => void;
+  
+  // Actions for text styles
+  addTextStyle: (name: string, ratioToBase: Ratio) => void;
+  updateTextStyle: (id: string, updates: Partial<TextStyle>) => void;
+  deleteTextStyle: (id: string) => void;
+  reorderTextStyles: (startIndex: number, endIndex: number) => void;
+  
+  // Actions for breakpoint-specific overrides
+  updateStyleForBreakpoint: (
+    styleId: string, 
+    breakpoint: BreakpointId, 
+    updates: { ratioToBase?: Ratio; sizePx?: Px; lineHeightPct?: number }
+  ) => void;
+  clearStyleBreakpointOverride: (styleId: string, breakpoint: BreakpointId) => void;
+  
+  // Computed values
+  getResolvedStyleValue: (styleId: string, breakpoint: BreakpointId) => {
+    sizePx: Px;
+    lineHeightPct: number;
+    ratioToBase: Ratio;
+  };
+  
+  // Export functionality
+  exportToJSON: () => string;
+  
+  // Reset functionality
+  resetToDefaults: () => void;
+}
+
+export const useTypographyStore = create<TypographyState>()(
+  persist(
+    immer((set, get) => ({
+      doc: DEFAULT_TYPOGRAPHY_DOC,
+      
+      updateBaseSize: (breakpoint, sizePx) =>
+        set((state) => {
+          state.doc.base[breakpoint].sizePx = sizePx;
+        }),
+        
+      updateBaseLineHeight: (breakpoint, lineHeightPct) =>
+        set((state) => {
+          state.doc.base[breakpoint].lineHeightPct = lineHeightPct;
+        }),
+        
+      addTextStyle: (name, ratioToBase) =>
+        set((state) => {
+          const newStyle: TextStyle = {
+            id: crypto.randomUUID(),
+            name,
+            ratioToBase,
+          };
+          state.doc.styles.push(newStyle);
+        }),
+        
+      updateTextStyle: (id, updates) =>
+        set((state) => {
+          const index = state.doc.styles.findIndex(style => style.id === id);
+          if (index !== -1) {
+            Object.assign(state.doc.styles[index], updates);
+          }
+        }),
+        
+      deleteTextStyle: (id) =>
+        set((state) => {
+          state.doc.styles = state.doc.styles.filter(style => style.id !== id);
+        }),
+        
+      reorderTextStyles: (startIndex, endIndex) =>
+        set((state) => {
+          const [removed] = state.doc.styles.splice(startIndex, 1);
+          state.doc.styles.splice(endIndex, 0, removed);
+        }),
+        
+      updateStyleForBreakpoint: (styleId, breakpoint, updates) =>
+        set((state) => {
+          const style = state.doc.styles.find(s => s.id === styleId);
+          if (style) {
+            if (!style.perBp) {
+              style.perBp = {};
+            }
+            if (!style.perBp[breakpoint]) {
+              style.perBp[breakpoint] = {};
+            }
+            Object.assign(style.perBp[breakpoint], updates);
+          }
+        }),
+        
+      clearStyleBreakpointOverride: (styleId, breakpoint) =>
+        set((state) => {
+          const style = state.doc.styles.find(s => s.id === styleId);
+          if (style?.perBp?.[breakpoint]) {
+            delete style.perBp[breakpoint];
+            // Clean up empty perBp object
+            if (Object.keys(style.perBp).length === 0) {
+              delete style.perBp;
+            }
+          }
+        }),
+        
+      getResolvedStyleValue: (styleId, breakpoint) => {
+        const state = get();
+        const style = state.doc.styles.find(s => s.id === styleId);
+        const baseStyle = state.doc.base[breakpoint];
+        
+        if (!style) {
+          return {
+            sizePx: baseStyle.sizePx,
+            lineHeightPct: baseStyle.lineHeightPct,
+            ratioToBase: 1,
+          };
+        }
+        
+        // Get the effective ratio (check for breakpoint override first)
+        const effectiveRatio = style.perBp?.[breakpoint]?.ratioToBase ?? style.ratioToBase;
+        
+        // Get the effective size (check for explicit px override first)
+        const explicitSizePx = style.perBp?.[breakpoint]?.sizePx;
+        const calculatedSizePx = Math.round(baseStyle.sizePx * effectiveRatio);
+        const effectiveSizePx = explicitSizePx ?? calculatedSizePx;
+        
+        // Get the effective line height
+        const effectiveLineHeightPct = style.perBp?.[breakpoint]?.lineHeightPct ?? baseStyle.lineHeightPct;
+        
+        return {
+          sizePx: effectiveSizePx,
+          lineHeightPct: effectiveLineHeightPct,
+          ratioToBase: effectiveRatio,
+        };
+      },
+      
+      exportToJSON: () => {
+        const state = get();
+        return JSON.stringify(state.doc, null, 2);
+      },
+      
+      resetToDefaults: () =>
+        set((state) => {
+          state.doc = DEFAULT_TYPOGRAPHY_DOC;
+        }),
+    })),
+    {
+      name: 'polymorph/v1/typography',
+      storage: createJSONStorage(() => localStorage),
+      version: 1,
+    }
+  )
+);
