@@ -19,7 +19,7 @@ export function TypographyControls() {
   return (
     <div className="flex flex-col h-full">
       {/* Tab navigation */}
-      <nav className="border-b border-[#1a1a1a] p-2">
+      <nav className="border-b border-[#1a1a1a] p-2 bg-transparent">
         <div className="flex gap-1">
           {tabs.map((tab) => (
             <button

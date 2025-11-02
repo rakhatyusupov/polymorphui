@@ -10,7 +10,7 @@ export default function TablePage() {
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
-    <div className="h-screen bg-[#0a0a0a] text-white">
+    <div className="h-screen bg-[#1e1e1e] text-white">
       {isExpanded ? (
         // Expanded mode - only button and preview
         <div className="h-full flex">
@@ -28,7 +28,7 @@ export default function TablePage() {
           </div>
           
           {/* Full width preview */}
-          <div className="flex-1 bg-[#0a0a0a]">
+          <div className="flex-1 bg-[#1e1e1e]">
             <TypographyPreview isExpanded={isExpanded} onToggleExpand={() => setIsExpanded(!isExpanded)} />
           </div>
         </div>
@@ -37,17 +37,23 @@ export default function TablePage() {
         <PanelGroup direction="horizontal">
           {/* Left panel - Controls */}
           <Panel defaultSize={50} minSize={30} maxSize={70}>
-            <div className="h-full bg-[#0a0a0a] border-r border-[#1a1a1a]">
+            <div className="h-full bg-[#1e1e1e] border-r border-[#1a1a1a]">
               <TypographyControls />
             </div>
           </Panel>
 
           {/* Resize handle */}
-          <PanelResizeHandle className="w-1 bg-[#1a1a1a] hover:bg-[#2a2a2a] transition-colors cursor-col-resize" />
+          <PanelResizeHandle className="w-1 bg-[#1a1a1a] hover:bg-[#2a2a2a] transition-colors cursor-col-resize relative">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1 h-8 flex flex-col justify-center items-center gap-0.5">
+              <div className="w-1 h-1 bg-gray-500 rounded-full"></div>
+              <div className="w-1 h-1 bg-gray-500 rounded-full"></div>
+              <div className="w-1 h-1 bg-gray-500 rounded-full"></div>
+            </div>
+          </PanelResizeHandle>
 
           {/* Right panel - Preview */}
           <Panel defaultSize={50} minSize={30}>
-            <div className="h-full bg-[#0a0a0a]">
+            <div className="h-full bg-[#1e1e1e]">
               <TypographyPreview isExpanded={isExpanded} onToggleExpand={() => setIsExpanded(!isExpanded)} />
             </div>
           </Panel>

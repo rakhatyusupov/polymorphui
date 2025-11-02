@@ -30,7 +30,7 @@ export function TypographyPreview({ isExpanded, onToggleExpand }: TypographyPrev
   return (
     <div className="flex flex-col h-full">
       {/* Breakpoint selector */}
-      <header className="p-2 border-b border-[#1a1a1a]">
+      <header className="p-2 border-b border-[#1a1a1a] bg-transparent">
         <div className="flex items-center justify-between">
           <div className="flex rounded-lg bg-[#1a1a1a] p-1 gap-1">
             {breakpoints.map((bp) => {

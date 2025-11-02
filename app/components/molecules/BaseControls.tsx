@@ -53,7 +53,7 @@ export function BaseControls() {
   };
 
   return (
-    <div ref={panScrollRef} className="p-3 h-full overflow-x-auto hide-scrollbar" style={{ backgroundColor: 'hsl(0, 0%, 12%)' }}>
+    <div ref={panScrollRef} className="p-3 h-full overflow-x-auto hide-scrollbar bg-[#2c2c2c]">
       <div className="flex gap-2 min-w-max">
         {/* Active breakpoints in strict order */}
         {ORDERED_BREAKPOINTS.filter(bp => activeBreakpoints.includes(bp)).map((bp) => {
@@ -67,14 +67,16 @@ export function BaseControls() {
             >
               {/* Header */}
               <div 
-                className="flex items-center justify-between mb-2 p-3 bg-[#1f1f1f] rounded-lg shadow-[0px_1px_4px_0px_rgba(12,12,13,0.05)] h-11 cursor-context-menu"
+                className="flex items-center justify-between mb-2 p-3 bg-[#1a1a1a] rounded-lg shadow-[0px_1px_4px_0px_rgba(12,12,13,0.05)] h-11 cursor-context-menu"
                 onContextMenu={(e) => handleContextMenu(e, bp)}
               >
                 <div className="flex items-center gap-2">
                   <Icon size={16} className="text-white" />
-                  <span className="text-sm font-normal leading-5 text-white">
-                    {DEFAULT_BREAKPOINTS[bp].label}
-                  </span>
+                  <input
+                    type="text"
+                    defaultValue={DEFAULT_BREAKPOINTS[bp].label}
+                    className="text-sm font-normal leading-5 text-white bg-transparent border-none outline-none"
+                  />
                 </div>
                 <input
                   type="number"
@@ -88,10 +90,14 @@ export function BaseControls() {
               {/* Body card */}
               <div className="p-3 bg-[#1f1f1f] rounded-lg shadow-[0px_1px_4px_0px_rgba(12,12,13,0.05)] inline-flex flex-col justify-start items-start gap-2">
                 <div className="self-stretch inline-flex justify-start items-center gap-2">
-                  <div className="justify-start text-white text-sm font-normal leading-5">Body</div>
+                  <input
+                    type="text"
+                    defaultValue="Body"
+                    className="justify-start text-white text-sm font-normal leading-5 bg-transparent border-none outline-none"
+                  />
                 </div>
                 
-                <div className="self-stretch flex flex-col justify-start items-start gap-1">
+                <div className="self-stretch flex flex-col justify-start items-start gap-1 pl-4">
                   {/* Font Size */}
                   <div className="self-stretch inline-flex justify-start items-start gap-1">
                     <div className="flex-1 p-1 bg-[#2a2a2a] rounded inline-flex items-center gap-2 relative">
@@ -110,16 +116,25 @@ export function BaseControls() {
                         className="flex-1 bg-transparent border-none text-white text-sm font-normal leading-5 outline-none"
                       />
                     </div>
-                    <select
-                      value={base.sizeUnit || 'px'}
-                      onChange={(e) => updateBaseSizeUnit(bp, e.target.value as 'px' | 'rem' | 'em' | '%')}
-                      className="w-11 p-1 bg-[#2a2a2a] rounded inline-flex flex-col justify-center items-center text-white text-sm font-normal leading-5 border-none outline-none"
+                    <div
+                      className="w-11 h-full p-1 bg-[#2a2a2a] rounded flex items-center justify-center text-white text-sm cursor-pointer"
+                      onClick={(e) => {
+                        const select = e.currentTarget.querySelector('select');
+                        select?.focus();
+                      }}
                     >
-                      <option value="px">px</option>
-                      <option value="rem">rem</option>
-                      <option value="em">em</option>
-                      <option value="%">%</option>
-                    </select>
+                      <select
+                        value={base.sizeUnit || 'px'}
+                        onChange={(e) => updateBaseSizeUnit(bp, e.target.value as 'px' | 'rem' | 'em' | '%')}
+                        className="w-full h-full bg-transparent text-white text-sm text-center border-none outline-none appearance-none cursor-pointer"
+                        style={{ fontSize: '14px' }}
+                      >
+                        <option value="px">px</option>
+                        <option value="rem">rem</option>
+                        <option value="em">em</option>
+                        <option value="%">%</option>
+                      </select>
+                    </div>
                   </div>
                   
                   {/* Line Height */}
@@ -140,16 +155,25 @@ export function BaseControls() {
                         className="flex-1 bg-transparent border-none text-white text-sm font-normal leading-5 outline-none"
                       />
                     </div>
-                    <select
-                      value={base.lineHeightUnit || '%'}
-                      onChange={(e) => updateBaseLineHeightUnit(bp, e.target.value as 'px' | 'rem' | 'em' | '%')}
-                      className="w-11 p-1 bg-[#2a2a2a] rounded inline-flex flex-col justify-center items-center text-white text-sm font-normal leading-5 border-none outline-none"
+                    <div
+                      className="w-11 h-full p-1 bg-[#2a2a2a] rounded flex items-center justify-center text-white text-sm cursor-pointer"
+                      onClick={(e) => {
+                        const select = e.currentTarget.querySelector('select');
+                        select?.focus();
+                      }}
                     >
-                      <option value="%">%</option>
-                      <option value="px">px</option>
-                      <option value="rem">rem</option>
-                      <option value="em">em</option>
-                    </select>
+                      <select
+                        value={base.lineHeightUnit || '%'}
+                        onChange={(e) => updateBaseLineHeightUnit(bp, e.target.value as 'px' | 'rem' | 'em' | '%')}
+                        className="w-full h-full bg-transparent text-white text-sm text-center border-none outline-none appearance-none cursor-pointer"
+                        style={{ fontSize: '14px' }}
+                      >
+                        <option value="%">%</option>
+                        <option value="px">px</option>
+                        <option value="rem">rem</option>
+                        <option value="em">em</option>
+                      </select>
+                    </div>
                   </div>
                 </div>
               </div>
