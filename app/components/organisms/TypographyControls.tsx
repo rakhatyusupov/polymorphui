@@ -40,7 +40,7 @@ export function TypographyControls() {
       </nav>
 
       {/* Tab content */}
-      <div className="flex-1 overflow-auto">
+      <div className="flex-1 overflow-auto hide-scrollbar">
         {activeTab === 'base' && <BaseControls />}
         {activeTab === 'styles' && <TextStylesList />}
         {activeTab === 'presets' && <PresetsControls />}

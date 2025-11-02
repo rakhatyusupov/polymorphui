@@ -63,7 +63,7 @@ export function TypographyPreview({ isExpanded, onToggleExpand }: TypographyPrev
       </header>
 
       {/* Preview content */}
-      <div className="flex-1 overflow-auto p-6">
+      <div className="flex-1 overflow-auto p-6 hide-scrollbar">
         <div 
           className={`mx-auto bg-white rounded-lg p-8 transition-all duration-300 ${
             isExpanded ? 'max-w-none' : ''

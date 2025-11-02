@@ -6,12 +6,19 @@ import {
   TextStyle, 
   BreakpointId, 
   DEFAULT_TYPOGRAPHY_DOC,
+  DEFAULT_BASE,
   Px,
   Ratio 
 } from '../types/typography';
 
 export interface TypographyState {
   doc: TypographyDoc;
+  activeBreakpoints: BreakpointId[]; // активные брейкпойнты
+  
+  // Actions for active breakpoints
+  addBreakpoint: (bp: BreakpointId) => void;
+  removeBreakpoint: (bp: BreakpointId) => void;
+  resetBreakpoint: (bp: BreakpointId) => void;
   
   // Actions for base settings
   updateBaseSize: (breakpoint: BreakpointId, sizePx: Px) => void;
@@ -49,6 +56,24 @@ export const useTypographyStore = create<TypographyState>()(
   persist(
     immer((set, get) => ({
       doc: DEFAULT_TYPOGRAPHY_DOC,
+      activeBreakpoints: ['desktop', 'laptop', 'tablet', 'phone'],
+      
+      addBreakpoint: (bp) =>
+        set((state) => {
+          if (!state.activeBreakpoints.includes(bp)) {
+            state.activeBreakpoints.push(bp);
+          }
+        }),
+        
+      removeBreakpoint: (bp) =>
+        set((state) => {
+          state.activeBreakpoints = state.activeBreakpoints.filter(b => b !== bp);
+        }),
+        
+      resetBreakpoint: (bp) =>
+        set((state) => {
+          state.doc.base[bp] = DEFAULT_BASE[bp];
+        }),
       
       updateBaseSize: (breakpoint, sizePx) =>
         set((state) => {
