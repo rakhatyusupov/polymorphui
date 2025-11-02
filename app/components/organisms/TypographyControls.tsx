@@ -10,7 +10,7 @@ export function TypographyControls() {
   const [activeTab, setActiveTab] = useState<'base' | 'styles' | 'presets' | 'export'>('styles');
   
   const tabs = [
-    { id: 'base' as const, label: 'Base' },
+    { id: 'base' as const, label: 'Table' },
     { id: 'styles' as const, label: 'Text Styles' },
     { id: 'presets' as const, label: 'Presets' },
     { id: 'export' as const, label: 'Export' },
@@ -19,17 +19,17 @@ export function TypographyControls() {
   return (
     <div className="flex flex-col h-full">
       {/* Tab navigation */}
-      <nav className="border-b border-[#1a1a1a]">
-        <div className="flex">
+      <nav className="border-b border-[#1a1a1a] p-2">
+        <div className="flex gap-1">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`
-                px-4 py-3 text-sm font-medium border-b-2 transition-colors
+                px-3 py-1.5 text-sm font-medium rounded transition-colors
                 ${activeTab === tab.id
-                  ? 'border-white text-white bg-[#1a1a1a]'
-                  : 'border-transparent text-gray-500 hover:text-gray-300'
+                  ? 'bg-[#1a1a1a] text-white'
+                  : 'text-gray-500 hover:text-gray-300'
                 }
               `}
             >
