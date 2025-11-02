@@ -5,6 +5,7 @@ import { useTypographyStore } from '@/lib/store/typography';
 import { BreakpointId, DEFAULT_BREAKPOINTS } from '@/lib/types/typography';
 import { NumberInput } from '../atoms/NumberInput';
 import { Plus, Monitor, Laptop, DeviceTablet, DeviceMobile } from '@phosphor-icons/react';
+import { usePanScroll } from '@/app/hooks/usePanScroll';
 
 const BREAKPOINT_ICONS = {
   desktop: Monitor,
@@ -24,6 +25,7 @@ export function BaseControls() {
   const { doc, activeBreakpoints, addBreakpoint, removeBreakpoint, resetBreakpoint, updateBaseSize, updateBaseLineHeight } = useTypographyStore();
   const [showAddMenu, setShowAddMenu] = useState(false);
   const [contextMenu, setContextMenu] = useState<{ bp: BreakpointId; x: number; y: number } | null>(null);
+  const panScrollRef = usePanScroll();
 
   const availableBreakpoints = BREAKPOINT_OPTIONS.filter(
     opt => !activeBreakpoints.includes(opt.id)
@@ -40,7 +42,7 @@ export function BaseControls() {
   };
 
   return (
-    <div className="p-6 h-full overflow-x-auto hide-scrollbar">
+    <div ref={panScrollRef} className="p-6 h-full overflow-x-auto hide-scrollbar">
       <div className="flex gap-4 min-w-max">
         {/* Active breakpoints */}
         {activeBreakpoints.map((bp) => {

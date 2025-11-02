@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useTypographyStore } from '@/lib/store/typography';
 import { BreakpointId, DEFAULT_BREAKPOINTS } from '@/lib/types/typography';
 import { Monitor, Laptop, DeviceTablet, DeviceMobile, ArrowsOut } from '@phosphor-icons/react';
+import { usePanScroll } from '@/app/hooks/usePanScroll';
 
 const SAMPLE_TEXT = `I am so filled with my knowledge that it is as if I have been living on trillions and trillions of planets like this Earth for a hundred trillion billion years, this world is absolutely clear to me, and I am looking for only one thing here - peace, tranquility and this harmony, from merging with the infinitely eternal, from contemplating the great fractal similarity and from this wonderful unity of being, infinitely eternal, wherever you look, even though it is infinitely small, even though it is infinitely big, do you understand?`;
 
@@ -22,6 +23,7 @@ interface TypographyPreviewProps {
 export function TypographyPreview({ isExpanded, onToggleExpand }: TypographyPreviewProps) {
   const [activeBreakpoint, setActiveBreakpoint] = useState<BreakpointId>('desktop');
   const { doc, getResolvedStyleValue } = useTypographyStore();
+  const panScrollRef = usePanScroll();
   
   const breakpoints: BreakpointId[] = ['desktop', 'laptop', 'tablet', 'phone'];
 
@@ -63,7 +65,7 @@ export function TypographyPreview({ isExpanded, onToggleExpand }: TypographyPrev
       </header>
 
       {/* Preview content */}
-      <div className="flex-1 overflow-auto p-6 hide-scrollbar">
+      <div ref={panScrollRef} className="flex-1 overflow-auto p-6 hide-scrollbar">
         <div 
           className={`mx-auto bg-white rounded-lg p-8 transition-all duration-300 ${
             isExpanded ? 'max-w-none' : ''
