@@ -38,16 +38,16 @@ export function TextStylesList() {
   return (
     <div className="p-6 space-y-6">
       <div>
-        <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-4">
+        <h3 className="text-lg font-semibold text-white mb-4">
           Text Styles
         </h3>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-6">
+        <p className="text-sm text-gray-500 mb-6">
           Create named text styles with harmonic ratios. You can override specific breakpoints for fine control.
         </p>
       </div>
 
       {/* Add new style */}
-      <div className="rounded-lg border border-dashed border-zinc-300 dark:border-zinc-600 p-4">
+      <div className="rounded-lg border border-dashed border-[#2a2a2a] p-4">
         <div className="flex gap-2">
           <input
             type="text"
@@ -56,12 +56,10 @@ export function TextStylesList() {
             placeholder="Style name (e.g., Heading 1)"
             className="
               flex-1 px-3 py-2 text-sm
-              bg-white dark:bg-zinc-900
-              border border-zinc-300 dark:border-zinc-600
-              rounded-md
-              text-zinc-900 dark:text-zinc-100
-              placeholder-zinc-500 dark:placeholder-zinc-400
-              focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
+              bg-[#1a1a1a] border border-[#2a2a2a]
+              rounded-md text-white
+              placeholder-gray-600
+              focus:outline-none focus:ring-1 focus:ring-gray-500
             "
             onKeyDown={(e) => e.key === 'Enter' && handleAddStyle()}
           />
@@ -69,10 +67,10 @@ export function TextStylesList() {
             onClick={handleAddStyle}
             disabled={!newStyleName.trim()}
             className="
-              px-3 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-zinc-300 dark:disabled:bg-zinc-700
-              text-white disabled:text-zinc-500 dark:disabled:text-zinc-400
+              px-3 py-2 bg-white hover:bg-gray-200 disabled:bg-[#2a2a2a]
+              text-black disabled:text-gray-700
               rounded-md text-sm font-medium
-              focus:outline-none focus:ring-2 focus:ring-blue-500
+              focus:outline-none focus:ring-1 focus:ring-gray-500
               transition-colors
             "
           >
@@ -96,7 +94,7 @@ export function TextStylesList() {
         ))}
         
         {doc.styles.length === 0 && (
-          <div className="text-center py-8 text-zinc-500 dark:text-zinc-400">
+          <div className="text-center py-8 text-gray-600">
             No text styles yet. Add your first style above.
           </div>
         )}
@@ -125,10 +123,10 @@ function StyleItem({
   const breakpoints: BreakpointId[] = ['desktop', 'laptop', 'tablet', 'phone'];
   
   return (
-    <div className="rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900">
+    <div className="rounded-lg border border-[#1a1a1a] bg-[#0a0a0a]">
       {/* Header */}
       <div className="flex items-center gap-3 p-4">
-        <button className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300">
+        <button className="text-gray-600 hover:text-gray-400">
           <DragHandleDots2Icon className="w-4 h-4" />
         </button>
         
@@ -137,12 +135,12 @@ function StyleItem({
           className="flex-1 text-left"
         >
           <div className="flex items-center justify-between">
-            <span className="font-medium text-zinc-900 dark:text-zinc-100">
+            <span className="font-medium text-white">
               {style.name}
             </span>
-            <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+            <div className="flex items-center gap-2 text-xs text-gray-500">
               <span>×{style.ratioToBase.toFixed(2)}</span>
-              <span className="text-zinc-300 dark:text-zinc-600">
+              <span className="text-gray-700">
                 {isExpanded ? '−' : '+'}
               </span>
             </div>
@@ -151,7 +149,7 @@ function StyleItem({
         
         <button
           onClick={onDelete}
-          className="text-zinc-400 hover:text-red-500 transition-colors"
+          className="text-gray-600 hover:text-red-500 transition-colors"
         >
           <TrashIcon className="w-4 h-4" />
         </button>
@@ -159,7 +157,7 @@ function StyleItem({
 
       {/* Expanded content */}
       {isExpanded && (
-        <div className="border-t border-zinc-200 dark:border-zinc-700 p-4 space-y-4">
+        <div className="border-t border-[#1a1a1a] p-4 space-y-4">
           {/* Base ratio */}
           <NumberInput
             label="Base Ratio"
@@ -170,9 +168,40 @@ function StyleItem({
             step={0.05}
           />
           
+          {/* Context */}
+          <div>
+            <label className="block text-xs font-medium text-gray-400 mb-1">
+              Context
+            </label>
+            <textarea
+              value={style.context || ''}
+              onChange={(e) => onUpdate({ context: e.target.value })}
+              placeholder="Describe where this style is used..."
+              className="
+                w-full px-3 py-2 text-sm
+                bg-[#1a1a1a] border border-[#2a2a2a]
+                rounded-md text-white
+                placeholder-gray-600
+                focus:outline-none focus:ring-1 focus:ring-gray-500
+                resize-none
+              "
+              rows={2}
+            />
+          </div>
+          
+          {/* Max line length */}
+          <NumberInput
+            label="Max Line Length (characters)"
+            value={style.maxLineLength || 80}
+            onChange={(value: number) => onUpdate({ maxLineLength: value })}
+            min={20}
+            max={200}
+            step={5}
+          />
+          
           {/* Breakpoint overrides */}
           <div>
-            <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-2">
+            <label className="block text-xs font-medium text-gray-400 mb-2">
               Breakpoint Overrides
             </label>
             <div className="space-y-2">
@@ -185,13 +214,13 @@ function StyleItem({
                     key={bp}
                     className="flex items-center justify-between text-xs"
                   >
-                    <span className="text-zinc-600 dark:text-zinc-400 capitalize">
+                    <span className="text-gray-500 capitalize">
                       {bp}
                     </span>
-                    <span className="font-mono text-zinc-500 dark:text-zinc-400">
+                    <span className="font-mono text-gray-600">
                       {resolved.sizePx}px • {resolved.lineHeightPct}% • ×{resolved.ratioToBase.toFixed(2)}
                       {hasOverride && (
-                        <span className="text-blue-500 ml-1">*</span>
+                        <span className="text-white ml-1">*</span>
                       )}
                     </span>
                   </div>

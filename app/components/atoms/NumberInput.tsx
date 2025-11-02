@@ -49,7 +49,7 @@ export function NumberInput({
 
   return (
     <div className={`space-y-1 ${className}`}>
-      <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+      <label className="block text-xs font-medium text-gray-400">
         {label}
       </label>
       <input
@@ -62,13 +62,13 @@ export function NumberInput({
         step={step}
         className="
           w-full px-3 py-2 text-sm
-          bg-white dark:bg-zinc-900
-          border border-zinc-300 dark:border-zinc-600
+          bg-[#1a1a1a]
+          border border-[#2a2a2a]
           rounded-md
-          text-zinc-900 dark:text-zinc-100
-          placeholder-zinc-500 dark:placeholder-zinc-400
-          focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
-          hover:border-zinc-400 dark:hover:border-zinc-500
+          text-white
+          placeholder-gray-600
+          focus:outline-none focus:ring-1 focus:ring-gray-500
+          hover:border-gray-500
           transition-colors
         "
       />

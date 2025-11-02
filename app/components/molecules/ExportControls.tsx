@@ -35,10 +35,10 @@ export function ExportControls() {
   return (
     <div className="p-6 space-y-6">
       <div>
-        <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-4">
+        <h3 className="text-lg font-semibold text-white mb-4">
           Export & Reset
         </h3>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-6">
+        <p className="text-sm text-gray-500 mb-6">
           Export your typography configuration or reset to defaults.
         </p>
       </div>
@@ -49,9 +49,9 @@ export function ExportControls() {
           onClick={handleCopyJSON}
           className="
             w-full flex items-center justify-center gap-2 p-3
-            bg-blue-600 hover:bg-blue-700 
-            text-white rounded-lg font-medium
-            focus:outline-none focus:ring-2 focus:ring-blue-500
+            bg-white hover:bg-gray-200 
+            text-black rounded-lg font-medium
+            focus:outline-none focus:ring-1 focus:ring-gray-500
             transition-colors
           "
         >
@@ -63,9 +63,9 @@ export function ExportControls() {
           onClick={handleDownloadJSON}
           className="
             w-full flex items-center justify-center gap-2 p-3
-            bg-zinc-600 hover:bg-zinc-700 dark:bg-zinc-700 dark:hover:bg-zinc-600
+            bg-[#1a1a1a] hover:bg-[#2a2a2a] border border-[#2a2a2a]
             text-white rounded-lg font-medium
-            focus:outline-none focus:ring-2 focus:ring-zinc-500
+            focus:outline-none focus:ring-1 focus:ring-gray-500
             transition-colors
           "
         >
@@ -75,11 +75,11 @@ export function ExportControls() {
       </div>
 
       {/* Reset section */}
-      <div className="pt-6 border-t border-zinc-200 dark:border-zinc-700">
-        <h4 className="font-medium text-zinc-900 dark:text-zinc-100 mb-2">
+      <div className="pt-6 border-t border-[#1a1a1a]">
+        <h4 className="font-medium text-white mb-2">
           Reset Configuration
         </h4>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-4">
+        <p className="text-sm text-gray-500 mb-4">
           This will reset all settings to defaults and cannot be undone.
         </p>
         
@@ -87,11 +87,11 @@ export function ExportControls() {
           onClick={resetToDefaults}
           className="
             w-full p-3
-            bg-red-50 hover:bg-red-100 dark:bg-red-950 dark:hover:bg-red-900
-            text-red-700 dark:text-red-300
-            border border-red-200 dark:border-red-800
+            bg-red-950 hover:bg-red-900
+            text-red-400
+            border border-red-900
             rounded-lg font-medium
-            focus:outline-none focus:ring-2 focus:ring-red-500
+            focus:outline-none focus:ring-1 focus:ring-red-500
             transition-colors
           "
         >

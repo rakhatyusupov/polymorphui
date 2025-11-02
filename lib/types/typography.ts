@@ -19,6 +19,8 @@ export type TextStyle = {
   id: string;        // uuid
   name: string;      // user-defined (e.g., "Body", "H3")
   ratioToBase: number; // harmonic ratio relative to base (per-bp override allowed)
+  context?: string;  // usage context description
+  maxLineLength?: number; // maximum line length in characters
   perBp?: Partial<Record<BreakpointId, { 
     ratioToBase?: Ratio; 
     sizePx?: Px; 
@@ -54,6 +56,8 @@ export const TextStyleSchema = z.object({
   id: z.string().uuid(),
   name: z.string().min(1).max(50),
   ratioToBase: RatioSchema,
+  context: z.string().optional(),
+  maxLineLength: z.number().int().min(20).max(200).optional(),
   perBp: z.record(
     BreakpointIdSchema,
     z.object({
@@ -119,7 +123,7 @@ export const DEFAULT_TYPOGRAPHY_DOC: TypographyDoc = {
   styles: [
     {
       id: crypto.randomUUID(),
-      name: 'Body',
+      name: 'body',
       ratioToBase: 1,
     },
     {
