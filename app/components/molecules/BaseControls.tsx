@@ -72,7 +72,7 @@ export function BaseControls() {
               >
                 <div className="flex items-center gap-2">
                   <Icon size={16} className="text-white" />
-                  <span className="text-sm font-normal font-['Inter'] leading-5 text-white">
+                  <span className="text-sm font-normal leading-5 text-white">
                     {DEFAULT_BREAKPOINTS[bp].label}
                   </span>
                 </div>
@@ -88,7 +88,7 @@ export function BaseControls() {
               {/* Body card */}
               <div className="p-3 bg-[#1f1f1f] rounded-lg shadow-[0px_1px_4px_0px_rgba(12,12,13,0.05)] inline-flex flex-col justify-start items-start gap-2">
                 <div className="self-stretch inline-flex justify-start items-center gap-2">
-                  <div className="justify-start text-white text-sm font-normal font-['Inter'] leading-5">Body</div>
+                  <div className="justify-start text-white text-sm font-normal leading-5">Body</div>
                 </div>
                 
                 <div className="self-stretch flex flex-col justify-start items-start gap-1">
@@ -107,13 +107,13 @@ export function BaseControls() {
                         min={8}
                         max={72}
                         step={1}
-                        className="flex-1 bg-transparent border-none text-white text-sm font-normal font-['Inter'] leading-5 outline-none"
+                        className="flex-1 bg-transparent border-none text-white text-sm font-normal leading-5 outline-none"
                       />
                     </div>
                     <select
                       value={base.sizeUnit || 'px'}
                       onChange={(e) => updateBaseSizeUnit(bp, e.target.value as 'px' | 'rem' | 'em' | '%')}
-                      className="w-11 p-1 bg-[#2a2a2a] rounded inline-flex flex-col justify-center items-center text-white text-sm font-normal font-['Inter'] leading-5 border-none outline-none"
+                      className="w-11 p-1 bg-[#2a2a2a] rounded inline-flex flex-col justify-center items-center text-white text-sm font-normal leading-5 border-none outline-none"
                     >
                       <option value="px">px</option>
                       <option value="rem">rem</option>
@@ -137,13 +137,13 @@ export function BaseControls() {
                         min={100}
                         max={200}
                         step={5}
-                        className="flex-1 bg-transparent border-none text-white text-sm font-normal font-['Inter'] leading-5 outline-none"
+                        className="flex-1 bg-transparent border-none text-white text-sm font-normal leading-5 outline-none"
                       />
                     </div>
                     <select
                       value={base.lineHeightUnit || '%'}
                       onChange={(e) => updateBaseLineHeightUnit(bp, e.target.value as 'px' | 'rem' | 'em' | '%')}
-                      className="w-11 p-1 bg-[#2a2a2a] rounded inline-flex flex-col justify-center items-center text-white text-sm font-normal font-['Inter'] leading-5 border-none outline-none"
+                      className="w-11 p-1 bg-[#2a2a2a] rounded inline-flex flex-col justify-center items-center text-white text-sm font-normal leading-5 border-none outline-none"
                     >
                       <option value="%">%</option>
                       <option value="px">px</option>
