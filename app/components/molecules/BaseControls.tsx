@@ -67,7 +67,7 @@ export function BaseControls() {
             >
               {/* Header */}
               <div 
-                className="flex items-center justify-between mb-2 p-3 bg-[#1a1a1a] rounded-lg shadow-[0px_1px_4px_0px_rgba(12,12,13,0.05)] h-11 cursor-context-menu"
+                className="flex items-center justify-between mb-2 p-3 bg-[#2C2C2C] rounded-lg shadow-[0px_1px_4px_0px_rgba(12,12,13,0.05)] h-11 cursor-context-menu"
                 onContextMenu={(e) => handleContextMenu(e, bp)}
               >
                 <div className="flex items-center gap-2">
@@ -81,8 +81,9 @@ export function BaseControls() {
                 <input
                   type="number"
                   defaultValue={DEFAULT_BREAKPOINTS[bp].widthPx}
-                  className="flex-auto w-fit px-2 py-1 text-xs border-none rounded text-white text-right "
-                  style={{ backgroundColor: '#444444' }}
+                  className="flex w-fit p-1 text-xs border-none rounded text-white text-right "
+                  style={{ backgroundColor: '#444444', width: '60px'
+                  }}
                   readOnly
                 />
               </div>

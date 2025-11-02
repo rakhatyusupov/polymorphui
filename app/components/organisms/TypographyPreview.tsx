@@ -29,8 +29,7 @@ export function TypographyPreview({ isExpanded, onToggleExpand }: TypographyPrev
 
   return (
     <div className="flex flex-col h-full">
-      {/* Breakpoint selector */}
-      <header className="p-2 border-b  bg-transparent">
+      <header className="px-6 py-2 ">
         <div className="flex items-center justify-between">
           <div className="flex rounded-lg bg-[#2C2C2C] p-1 gap-1">
             {breakpoints.map((bp) => {
@@ -65,7 +64,7 @@ export function TypographyPreview({ isExpanded, onToggleExpand }: TypographyPrev
       </header>
 
       {/* Preview content */}
-      <div ref={panScrollRef} className="flex-1 overflow-auto p-6 hide-scrollbar">
+      <div ref={panScrollRef} className="flex-1 overflow-auto px-6 py-2 hide-scrollbar">
         <div 
           className={`mx-auto bg-white rounded-lg p-8 transition-all duration-300 ${
             isExpanded ? 'max-w-none' : ''
