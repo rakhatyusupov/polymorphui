@@ -14,9 +14,13 @@ const BREAKPOINT_ICONS = {
   phone: DeviceMobile,
 };
 
-export function TypographyPreview() {
+interface TypographyPreviewProps {
+  isExpanded: boolean;
+  onToggleExpand: () => void;
+}
+
+export function TypographyPreview({ isExpanded, onToggleExpand }: TypographyPreviewProps) {
   const [activeBreakpoint, setActiveBreakpoint] = useState<BreakpointId>('desktop');
-  const [isExpanded, setIsExpanded] = useState(false);
   const { doc, getResolvedStyleValue } = useTypographyStore();
   
   const breakpoints: BreakpointId[] = ['desktop', 'laptop', 'tablet', 'phone'];
@@ -49,9 +53,9 @@ export function TypographyPreview() {
           </div>
           
           <button
-            onClick={() => setIsExpanded(!isExpanded)}
+            onClick={onToggleExpand}
             className="p-2 text-gray-500 hover:text-white transition-colors"
-            title={isExpanded ? 'Collapse' : 'Expand full width'}
+            title={isExpanded ? 'Show controls' : 'Expand full width'}
           >
             <ArrowsOut size={20} weight={isExpanded ? 'fill' : 'regular'} />
           </button>
