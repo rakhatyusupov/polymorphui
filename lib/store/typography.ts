@@ -23,6 +23,8 @@ export interface TypographyState {
   // Actions for base settings
   updateBaseSize: (breakpoint: BreakpointId, sizePx: Px) => void;
   updateBaseLineHeight: (breakpoint: BreakpointId, lineHeightPct: number) => void;
+  updateBaseSizeUnit: (breakpoint: BreakpointId, unit: 'px' | 'rem' | 'em' | '%') => void;
+  updateBaseLineHeightUnit: (breakpoint: BreakpointId, unit: 'px' | 'rem' | 'em' | '%') => void;
   
   // Actions for text styles
   addTextStyle: (name: string, ratioToBase: Ratio) => void;
@@ -83,6 +85,16 @@ export const useTypographyStore = create<TypographyState>()(
       updateBaseLineHeight: (breakpoint, lineHeightPct) =>
         set((state) => {
           state.doc.base[breakpoint].lineHeightPct = lineHeightPct;
+        }),
+        
+      updateBaseSizeUnit: (breakpoint, unit) =>
+        set((state) => {
+          state.doc.base[breakpoint].sizeUnit = unit;
+        }),
+        
+      updateBaseLineHeightUnit: (breakpoint, unit) =>
+        set((state) => {
+          state.doc.base[breakpoint].lineHeightUnit = unit;
         }),
         
       addTextStyle: (name, ratioToBase) =>

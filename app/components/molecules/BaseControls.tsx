@@ -23,7 +23,17 @@ const BREAKPOINT_OPTIONS: { id: BreakpointId; label: string }[] = [
 const ORDERED_BREAKPOINTS: BreakpointId[] = ['desktop', 'laptop', 'tablet', 'phone'];
 
 export function BaseControls() {
-  const { doc, activeBreakpoints, addBreakpoint, removeBreakpoint, resetBreakpoint, updateBaseSize, updateBaseLineHeight } = useTypographyStore();
+  const { 
+    doc, 
+    activeBreakpoints, 
+    addBreakpoint, 
+    removeBreakpoint, 
+    resetBreakpoint, 
+    updateBaseSize, 
+    updateBaseLineHeight,
+    updateBaseSizeUnit,
+    updateBaseLineHeightUnit
+  } = useTypographyStore();
   const [showAddMenu, setShowAddMenu] = useState(false);
   const [contextMenu, setContextMenu] = useState<{ bp: BreakpointId; x: number; y: number } | null>(null);
   const panScrollRef = usePanScroll();
@@ -43,7 +53,7 @@ export function BaseControls() {
   };
 
   return (
-    <div ref={panScrollRef} className="p-3 h-full overflow-x-auto hide-scrollbar" style={{ backgroundColor: '#2C2C2C' }}>
+    <div ref={panScrollRef} className="p-3 h-full overflow-x-auto hide-scrollbar" style={{ backgroundColor: 'hsl(0, 0%, 12%)' }}>
       <div className="flex gap-2 min-w-max">
         {/* Active breakpoints in strict order */}
         {ORDERED_BREAKPOINTS.filter(bp => activeBreakpoints.includes(bp)).map((bp) => {
@@ -53,87 +63,94 @@ export function BaseControls() {
           return (
             <div 
               key={bp}
-              className="flex-shrink-0 w-64"
+              className="flex-shrink-0"
             >
               {/* Header */}
               <div 
-                className="flex items-center justify-between mb-2 p-2 bg-[#1a1a1a] rounded cursor-context-menu h-11"
+                className="flex items-center justify-between mb-2 p-3 bg-[#1f1f1f] rounded-lg shadow-[0px_1px_4px_0px_rgba(12,12,13,0.05)] h-11 cursor-context-menu"
                 onContextMenu={(e) => handleContextMenu(e, bp)}
               >
                 <div className="flex items-center gap-2">
                   <Icon size={16} className="text-white" />
-                  <span className="text-sm font-medium text-white">
+                  <span className="text-sm font-normal font-['Inter'] leading-5 text-white">
                     {DEFAULT_BREAKPOINTS[bp].label}
                   </span>
                 </div>
                 <input
                   type="number"
-                  value={DEFAULT_BREAKPOINTS[bp].widthPx}
-                  className="w-20 px-2 py-1 text-xs border border-[#2a2a2a] rounded text-white text-right"
+                  defaultValue={DEFAULT_BREAKPOINTS[bp].widthPx}
+                  className="w-20 px-2 py-1 text-xs border-none rounded text-white text-right"
                   style={{ backgroundColor: '#444444' }}
                   readOnly
                 />
               </div>
               
-              {/* Body label */}
-              <div className="mb-2 px-2 py-1 bg-[#1a1a1a] rounded">
-                <span className="text-sm text-white">Body</span>
-              </div>
-              
-              {/* Controls */}
-              <div className="space-y-2">
-                {/* Font Size with icon */}
-                <div className="relative">
-                  <div className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none">
-                    <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M4 7C4 6.06812 4 5.60218 4.15224 5.23463C4.35523 4.74458 4.74458 4.35523 5.23463 4.15224C5.60218 4 6.06812 4 7 4H17C17.9319 4 18.3978 4 18.7654 4.15224C19.2554 4.35523 19.6448 4.74458 19.8478 5.23463C20 5.60218 20 6.06812 20 7M9 20H15M12 4V20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                  </div>
-                  <input
-                    type="number"
-                    value={base.sizePx}
-                    onChange={(e) => updateBaseSize(bp, Number(e.target.value))}
-                    min={8}
-                    max={72}
-                    step={1}
-                    className="w-full pl-10 pr-14 py-2 bg-[#1a1a1a] border border-[#2a2a2a] rounded text-white"
-                  />
-                  <select
-                    value={base.sizeUnit || 'px'}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 bg-[#0a0a0a] border border-[#2a2a2a] rounded px-2 py-1 text-xs text-white"
-                  >
-                    <option value="px">px</option>
-                    <option value="rem">rem</option>
-                    <option value="em">em</option>
-                    <option value="%">%</option>
-                  </select>
+              {/* Body card */}
+              <div className="p-3 bg-[#1f1f1f] rounded-lg shadow-[0px_1px_4px_0px_rgba(12,12,13,0.05)] inline-flex flex-col justify-start items-start gap-2">
+                <div className="self-stretch inline-flex justify-start items-center gap-2">
+                  <div className="justify-start text-white text-sm font-normal font-['Inter'] leading-5">Body</div>
                 </div>
                 
-                {/* Line Height with icon */}
-                <div className="relative">
-                  <div className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none">
-                    <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M9 13H15M7 17L11.2717 7.60224C11.5031 7.09323 11.6188 6.83872 11.7791 6.75976C11.9184 6.69115 12.0816 6.69115 12.2209 6.75976C12.3812 6.83872 12.4969 7.09323 12.7283 7.60224L17 17M21 21H3M21 3H3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
+                <div className="self-stretch flex flex-col justify-start items-start gap-1">
+                  {/* Font Size */}
+                  <div className="self-stretch inline-flex justify-start items-start gap-1">
+                    <div className="flex-1 p-1 bg-[#2a2a2a] rounded inline-flex items-center gap-2 relative">
+                      <div className="w-4 h-4 text-gray-400 ml-1">
+                        <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M4 7C4 6.06812 4 5.60218 4.15224 5.23463C4.35523 4.74458 4.74458 4.35523 5.23463 4.15224C5.60218 4 6.06812 4 7 4H17C17.9319 4 18.3978 4 18.7654 4.15224C19.2554 4.35523 19.6448 4.74458 19.8478 5.23463C20 5.60218 20 6.06812 20 7M9 20H15M12 4V20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </div>
+                      <input
+                        type="number"
+                        value={base.sizePx}
+                        onChange={(e) => updateBaseSize(bp, Number(e.target.value))}
+                        min={8}
+                        max={72}
+                        step={1}
+                        className="flex-1 bg-transparent border-none text-white text-sm font-normal font-['Inter'] leading-5 outline-none"
+                      />
+                    </div>
+                    <select
+                      value={base.sizeUnit || 'px'}
+                      onChange={(e) => updateBaseSizeUnit(bp, e.target.value as 'px' | 'rem' | 'em' | '%')}
+                      className="w-11 p-1 bg-[#2a2a2a] rounded inline-flex flex-col justify-center items-center text-white text-sm font-normal font-['Inter'] leading-5 border-none outline-none"
+                    >
+                      <option value="px">px</option>
+                      <option value="rem">rem</option>
+                      <option value="em">em</option>
+                      <option value="%">%</option>
+                    </select>
                   </div>
-                  <input
-                    type="number"
-                    value={base.lineHeightPct}
-                    onChange={(e) => updateBaseLineHeight(bp, Number(e.target.value))}
-                    min={100}
-                    max={200}
-                    step={5}
-                    className="w-full pl-10 pr-14 py-2 bg-[#1a1a1a] border border-[#2a2a2a] rounded text-white"
-                  />
-                  <select
-                    value={base.lineHeightUnit || '%'}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 bg-[#0a0a0a] border border-[#2a2a2a] rounded px-2 py-1 text-xs text-white"
-                  >
-                    <option value="%">%</option>
-                    <option value="px">px</option>
-                    <option value="rem">rem</option>
-                    <option value="em">em</option>
-                  </select>
+                  
+                  {/* Line Height */}
+                  <div className="self-stretch inline-flex justify-start items-start gap-1">
+                    <div className="flex-1 p-1 bg-[#2a2a2a] rounded inline-flex items-center gap-2 relative">
+                      <div className="w-4 h-4 text-gray-400 ml-1">
+                        <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M9 13H15M7 17L11.2717 7.60224C11.5031 7.09323 11.6188 6.83872 11.7791 6.75976C11.9184 6.69115 12.0816 6.69115 12.2209 6.75976C12.3812 6.83872 12.4969 7.09323 12.7283 7.60224L17 17M21 21H3M21 3H3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </div>
+                      <input
+                        type="number"
+                        value={base.lineHeightPct}
+                        onChange={(e) => updateBaseLineHeight(bp, Number(e.target.value))}
+                        min={100}
+                        max={200}
+                        step={5}
+                        className="flex-1 bg-transparent border-none text-white text-sm font-normal font-['Inter'] leading-5 outline-none"
+                      />
+                    </div>
+                    <select
+                      value={base.lineHeightUnit || '%'}
+                      onChange={(e) => updateBaseLineHeightUnit(bp, e.target.value as 'px' | 'rem' | 'em' | '%')}
+                      className="w-11 p-1 bg-[#2a2a2a] rounded inline-flex flex-col justify-center items-center text-white text-sm font-normal font-['Inter'] leading-5 border-none outline-none"
+                    >
+                      <option value="%">%</option>
+                      <option value="px">px</option>
+                      <option value="rem">rem</option>
+                      <option value="em">em</option>
+                    </select>
+                  </div>
                 </div>
               </div>
             </div>
@@ -142,13 +159,13 @@ export function BaseControls() {
         
         {/* Add button */}
         {availableBreakpoints.length > 0 && (
-          <div className="flex-shrink-0 w-64">
+          <div className="flex-shrink-0">
             <div className="relative">
               <button
                 onClick={() => setShowAddMenu(!showAddMenu)}
-                className="w-full h-11 flex items-center justify-center border-2 border-dashed border-[#2a2a2a] rounded-lg hover:border-gray-500 transition-colors"
+                className="w-11 h-11 p-2 bg-[#1f1f1f] rounded-lg shadow-[0px_1px_4px_0px_rgba(12,12,13,0.05)] inline-flex flex-col justify-center items-center gap-2 overflow-hidden hover:bg-[#2a2a2a] transition-colors"
               >
-                <Plus size={24} className="text-gray-600" />
+                <Plus size={24} weight="regular" className="text-white" />
               </button>
               
               {/* Add menu */}
