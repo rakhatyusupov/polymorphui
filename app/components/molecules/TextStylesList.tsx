@@ -47,7 +47,7 @@ export function TextStylesList() {
             placeholder="Style name (e.g., Heading 1)"
             className="
               flex-1 px-3 py-2 text-sm
-              bg-[#1a1a1a] border border-[#444444]
+              bg-[#2C2C2C] border border-[#444444]
               rounded-md text-white
               placeholder-gray-600
               focus:outline-none focus:ring-1 focus:ring-gray-500
@@ -114,7 +114,7 @@ function StyleItem({
   const breakpoints: BreakpointId[] = ['desktop', 'laptop', 'tablet', 'phone'];
   
   return (
-    <div className="rounded-lg border border-[#1a1a1a] bg-[#0a0a0a]">
+    <div className="rounded-lg border  bg-[#0a0a0a]">
       {/* Header */}
       <div className="flex items-center gap-3 p-4">
         <button className="text-gray-600 hover:text-gray-400">
@@ -148,7 +148,7 @@ function StyleItem({
 
       {/* Expanded content */}
       {isExpanded && (
-        <div className="border-t border-[#1a1a1a] p-4 space-y-4">
+        <div className="border-t  p-4 space-y-4">
           {/* Base ratio */}
           <NumberInput
             label="Base Ratio"
@@ -170,7 +170,7 @@ function StyleItem({
               placeholder="Describe where this style is used..."
               className="
                 w-full px-3 py-2 text-sm
-                bg-[#1a1a1a] border border-[#444444]
+                bg-[#2C2C2C] border border-[#444444]
                 rounded-md text-white
                 placeholder-gray-600
                 focus:outline-none focus:ring-1 focus:ring-gray-500
@@ -200,7 +200,7 @@ function StyleItem({
                 onChange={(e) => onUpdate({ maxWidthUnit: e.target.value as 'px' | 'vw' | '%' })}
                 className="
                   px-3 py-2 text-sm
-                  bg-[#1a1a1a] border border-[#444444]
+                  bg-[#2C2C2C] border border-[#444444]
                   rounded-md text-white
                   focus:outline-none focus:ring-1 focus:ring-gray-500
                 "

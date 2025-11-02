@@ -20,9 +20,9 @@ export function PresetsControls() {
             onClick={() => applyPresetToAllStyles(preset.ratio)}
             className="
               flex items-center justify-between p-3 
-              rounded-lg border border-[#1a1a1a]
+              rounded-lg border 
               bg-[#0a0a0a]
-              hover:bg-[#1a1a1a]
+              hover:bg-[#2C2C2C]
               text-left transition-colors
             "
           >
@@ -41,7 +41,7 @@ export function PresetsControls() {
         ))}
       </div>
 
-      <div className="pt-4 border-t border-[#1a1a1a]">
+      <div className="pt-4 border-t ">
         <p className="text-xs text-gray-600">
           Note: Applying a preset will update all existing text styles to use the selected ratio.
         </p>

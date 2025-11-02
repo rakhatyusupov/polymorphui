@@ -62,7 +62,7 @@ export function NumberInput({
         step={step}
         className="
           w-full px-3 py-2 text-sm
-          bg-[#1a1a1a]
+          bg-[#2C2C2C]
           rounded-md
           text-white
           placeholder-gray-600
