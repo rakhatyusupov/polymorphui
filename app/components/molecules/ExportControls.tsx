@@ -34,15 +34,6 @@ export function ExportControls() {
 
   return (
     <div className="p-6 space-y-6">
-      <div>
-        <h3 className="text-lg font-semibold text-white mb-4">
-          Export & Reset
-        </h3>
-        <p className="text-sm text-gray-500 mb-6">
-          Export your typography configuration or reset to defaults.
-        </p>
-      </div>
-
       {/* Export options */}
       <div className="space-y-3">
         <button

@@ -37,15 +37,6 @@ export function TextStylesList() {
 
   return (
     <div className="p-6 space-y-6">
-      <div>
-        <h3 className="text-lg font-semibold text-white mb-4">
-          Text Styles
-        </h3>
-        <p className="text-sm text-gray-500 mb-6">
-          Create named text styles with harmonic ratios. You can override specific breakpoints for fine control.
-        </p>
-      </div>
-
       {/* Add new style */}
       <div className="rounded-lg border border-dashed border-[#2a2a2a] p-4">
         <div className="flex gap-2">
@@ -189,15 +180,37 @@ function StyleItem({
             />
           </div>
           
-          {/* Max line length */}
-          <NumberInput
-            label="Max Line Length (characters)"
-            value={style.maxLineLength || 80}
-            onChange={(value: number) => onUpdate({ maxLineLength: value })}
-            min={20}
-            max={200}
-            step={5}
-          />
+          {/* Max width */}
+          <div>
+            <label className="block text-xs font-medium text-gray-400 mb-1">
+              Max Width
+            </label>
+            <div className="flex gap-2">
+              <NumberInput
+                label=""
+                value={style.maxWidth || 1200}
+                onChange={(value: number) => onUpdate({ maxWidth: value })}
+                min={1}
+                max={10000}
+                step={10}
+                className="flex-1"
+              />
+              <select
+                value={style.maxWidthUnit || 'px'}
+                onChange={(e) => onUpdate({ maxWidthUnit: e.target.value as 'px' | 'vw' | '%' })}
+                className="
+                  px-3 py-2 text-sm
+                  bg-[#1a1a1a] border border-[#2a2a2a]
+                  rounded-md text-white
+                  focus:outline-none focus:ring-1 focus:ring-gray-500
+                "
+              >
+                <option value="px">px</option>
+                <option value="vw">vw</option>
+                <option value="%">%</option>
+              </select>
+            </div>
+          </div>
           
           {/* Breakpoint overrides */}
           <div>

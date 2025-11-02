@@ -20,7 +20,8 @@ export type TextStyle = {
   name: string;      // user-defined (e.g., "Body", "H3")
   ratioToBase: number; // harmonic ratio relative to base (per-bp override allowed)
   context?: string;  // usage context description
-  maxLineLength?: number; // maximum line length in characters
+  maxWidth?: number; // maximum width value
+  maxWidthUnit?: 'px' | 'vw' | '%'; // unit for max width
   perBp?: Partial<Record<BreakpointId, { 
     ratioToBase?: Ratio; 
     sizePx?: Px; 
@@ -57,7 +58,8 @@ export const TextStyleSchema = z.object({
   name: z.string().min(1).max(50),
   ratioToBase: RatioSchema,
   context: z.string().optional(),
-  maxLineLength: z.number().int().min(20).max(200).optional(),
+  maxWidth: z.number().min(1).max(10000).optional(),
+  maxWidthUnit: z.enum(['px', 'vw', '%']).optional(),
   perBp: z.record(
     BreakpointIdSchema,
     z.object({

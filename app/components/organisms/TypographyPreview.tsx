@@ -77,6 +77,9 @@ export function TypographyPreview({ isExpanded, onToggleExpand }: TypographyPrev
           <div className="space-y-8">
             {doc.styles.map((style) => {
               const resolved = getResolvedStyleValue(style.id, activeBreakpoint);
+              const maxWidth = style.maxWidth || 1200;
+              const maxWidthUnit = style.maxWidthUnit || 'px';
+              const maxWidthStyle = `${maxWidth}${maxWidthUnit}`;
               
               return (
                 <div key={style.id} className="group">
@@ -90,16 +93,18 @@ export function TypographyPreview({ isExpanded, onToggleExpand }: TypographyPrev
                     </span>
                   </div>
                   
-                  {/* Sample text */}
-                  <p 
-                    className="text-black leading-none"
-                    style={{
-                      fontSize: `${resolved.sizePx}px`,
-                      lineHeight: `${resolved.lineHeightPct}%`,
-                    }}
-                  >
-                    {SAMPLE_TEXT}
-                  </p>
+                  {/* Sample text with max width */}
+                  <div style={{ maxWidth: maxWidthStyle }}>
+                    <p 
+                      className="text-black leading-none"
+                      style={{
+                        fontSize: `${resolved.sizePx}px`,
+                        lineHeight: `${resolved.lineHeightPct}%`,
+                      }}
+                    >
+                      {SAMPLE_TEXT}
+                    </p>
+                  </div>
                 </div>
               );
             })}
