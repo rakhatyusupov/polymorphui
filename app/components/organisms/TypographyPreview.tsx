@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useTypographyStore } from '@/lib/store/typography';
 import { BreakpointId, DEFAULT_BREAKPOINTS } from '@/lib/types/typography';
-import { Monitor, Laptop, DeviceTablet, DeviceMobile, ArrowsOut, Plus } from '@phosphor-icons/react';
+import { Monitor, Laptop, DeviceTablet, DeviceMobile, ArrowsOut } from '@phosphor-icons/react';
 import { usePanScroll } from '@/app/hooks/usePanScroll';
 
 const SAMPLE_TEXT = `I am so filled with my knowledge that it is as if I have been living on trillions and trillions of planets like this Earth for a hundred trillion billion years, this world is absolutely clear to me, and I am looking for only one thing here - peace, tranquility and this harmony, from merging with the infinitely eternal, from contemplating the great fractal similarity and from this wonderful unity of being, infinitely eternal, wherever you look, even though it is infinitely small, even though it is infinitely big, do you understand?`;
@@ -22,21 +22,17 @@ interface TypographyPreviewProps {
 
 export function TypographyPreview({ isExpanded, onToggleExpand }: TypographyPreviewProps) {
   const [activeBreakpoint, setActiveBreakpoint] = useState<BreakpointId>('desktop');
-  const { doc, getResolvedStyleValue, addTextStyle } = useTypographyStore();
+  const { doc, getResolvedStyleValue } = useTypographyStore();
   const panScrollRef = usePanScroll();
   
   const breakpoints: BreakpointId[] = ['desktop', 'laptop', 'tablet', 'phone'];
 
-  // Sort styles by font size (descending)
+  // Sort styles by font size (ascending)
   const sortedStyles = [...doc.styles].sort((a, b) => {
     const sizeA = getResolvedStyleValue(a.id, activeBreakpoint).sizePx;
     const sizeB = getResolvedStyleValue(b.id, activeBreakpoint).sizePx;
-    return sizeB - sizeA;
+    return sizeA - sizeB;
   });
-
-  const handleAddStyle = () => {
-    addTextStyle('New Style', 1.0);
-  };
 
   return (
     <div className="flex flex-col h-full">
@@ -95,13 +91,13 @@ export function TypographyPreview({ isExpanded, onToggleExpand }: TypographyPrev
               
               return (
                 <div key={style.id} className="group">
-                  {/* Style label */}
+                  {/* Style label - hide multiplier for base style */}
                   <div className="mb-3 flex items-center justify-between">
                     <span className="text-xs font-mono text-gray-400">
                       {style.name}
                     </span>
                     <span className="text-xs font-mono text-gray-400">
-                      {resolved.sizePx}px • {resolved.lineHeightPct}% • ×{resolved.ratioToBase.toFixed(3)}
+                      {resolved.sizePx}px • {resolved.lineHeightPct}%
                     </span>
                   </div>
                   
@@ -120,15 +116,6 @@ export function TypographyPreview({ isExpanded, onToggleExpand }: TypographyPrev
                 </div>
               );
             })}
-            
-            {/* Add new style button */}
-            <button
-              onClick={handleAddStyle}
-              className="w-full py-4 border-2 border-dashed border-gray-300 rounded-lg hover:border-gray-400 hover:bg-gray-50 transition-colors flex items-center justify-center gap-2 text-gray-400 hover:text-gray-600"
-            >
-              <Plus size={20} />
-              <span className="text-sm font-medium">Add Text Style</span>
-            </button>
           </div>
           
           {/* Empty state */}
