@@ -94,6 +94,30 @@ export const useTypographyStore = create<TypographyState>()(
         
       updateBaseLineHeightUnit: (breakpoint, unit) =>
         set((state) => {
+          const currentValue = state.doc.base[breakpoint].lineHeightPct;
+          const currentUnit = state.doc.base[breakpoint].lineHeightUnit || '%';
+          
+          // Convert value when unit changes
+          if (currentUnit !== unit) {
+            // If changing from %, convert to the new unit appropriately
+            if (currentUnit === '%') {
+              if (unit === 'px') {
+                // Convert % to px (assuming base font size for calculation)
+                state.doc.base[breakpoint].lineHeightPct = Math.round(currentValue * state.doc.base[breakpoint].sizePx / 100);
+              } else {
+                // For rem/em, convert % to decimal (e.g., 140% -> 1.4)
+                state.doc.base[breakpoint].lineHeightPct = currentValue / 100;
+              }
+            } else if (unit === '%') {
+              // Converting to %, multiply by 100
+              if (currentUnit === 'px') {
+                state.doc.base[breakpoint].lineHeightPct = Math.round(currentValue * 100 / state.doc.base[breakpoint].sizePx);
+              } else {
+                state.doc.base[breakpoint].lineHeightPct = currentValue * 100;
+              }
+            }
+          }
+          
           state.doc.base[breakpoint].lineHeightUnit = unit;
         }),
         

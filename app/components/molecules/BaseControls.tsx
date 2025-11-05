@@ -81,9 +81,9 @@ export function BaseControls() {
                 <input
                   type="number"
                   defaultValue={DEFAULT_BREAKPOINTS[bp].widthPx}
-                  className="flex w-fit p-1 text-xs border-none rounded text-white text-right "
-                  style={{ backgroundColor: '#444444', width: '60px'
-                  }}
+                  size={String(DEFAULT_BREAKPOINTS[bp].widthPx).length}
+                  className="p-1 text-xs border-none rounded text-white text-right"
+                  style={{ backgroundColor: '#444444', width: 'auto' }}
                   readOnly
                 />
               </div>
@@ -118,22 +118,18 @@ export function BaseControls() {
                       />
                     </div>
                     <div
-                      className="w-11 h-full p-1 bg-[#444444] rounded flex items-center justify-center text-white text-sm cursor-pointer"
-                      onClick={(e) => {
-                        const select = e.currentTarget.querySelector('select');
-                        select?.focus();
-                      }}
+                      className="w-11 h-full bg-[#444444] rounded flex items-center justify-center text-white text-sm cursor-pointer"
                     >
                       <select
                         value={base.sizeUnit || 'px'}
                         onChange={(e) => updateBaseSizeUnit(bp, e.target.value as 'px' | 'rem' | 'em' | '%')}
-                        className="w-full h-full bg-transparent text-white text-sm text-center border-none outline-none appearance-none cursor-pointer"
+                        className="w-full h-full bg-transparent text-white text-center border-none outline-none appearance-none cursor-pointer px-1"
                         style={{ fontSize: '14px' }}
                       >
-                        <option value="px">px</option>
-                        <option value="rem">rem</option>
-                        <option value="em">em</option>
-                        <option value="%">%</option>
+                        <option className="bg-[#2C2C2C] p-2 border-b border-[#444444]" value="px">px</option>
+                        <option className="bg-[#2C2C2C] p-2 border-b border-[#444444]" value="rem">rem</option>
+                        <option className="bg-[#2C2C2C] p-2 border-b border-[#444444]" value="em">em</option>
+                        <option className="bg-[#2C2C2C] p-2" value="%">%</option>
                       </select>
                     </div>
                   </div>
@@ -157,22 +153,18 @@ export function BaseControls() {
                       />
                     </div>
                     <div
-                      className="w-11 h-full p-1 bg-[#444444] rounded flex items-center justify-center text-white text-sm cursor-pointer"
-                      onClick={(e) => {
-                        const select = e.currentTarget.querySelector('select');
-                        select?.focus();
-                      }}
+                      className="w-11 h-full bg-[#444444] rounded flex items-center justify-center text-white text-sm cursor-pointer"
                     >
                       <select
                         value={base.lineHeightUnit || '%'}
                         onChange={(e) => updateBaseLineHeightUnit(bp, e.target.value as 'px' | 'rem' | 'em' | '%')}
-                        className="w-full h-full bg-transparent text-white text-sm text-center border-none outline-none appearance-none cursor-pointer"
+                        className="w-full h-full bg-transparent text-white text-center border-none outline-none appearance-none cursor-pointer px-1"
                         style={{ fontSize: '14px' }}
                       >
-                        <option value="%">%</option>
-                        <option value="px">px</option>
-                        <option value="rem">rem</option>
-                        <option value="em">em</option>
+                        <option className="bg-[#2C2C2C] p-2 border-b border-[#444444]" value="%">%</option>
+                        <option className="bg-[#2C2C2C] p-2 border-b border-[#444444]" value="px">px</option>
+                        <option className="bg-[#2C2C2C] p-2 border-b border-[#444444]" value="rem">rem</option>
+                        <option className="bg-[#2C2C2C] p-2" value="em">em</option>
                       </select>
                     </div>
                   </div>
