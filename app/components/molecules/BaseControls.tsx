@@ -74,6 +74,7 @@ export function BaseControls() {
             <div 
               key={bp}
               className="flex-shrink-0"
+              style={{ width: '320px' }}
             >
               {/* Header */}
               <div 
@@ -91,9 +92,8 @@ export function BaseControls() {
                 <input
                   type="number"
                   defaultValue={DEFAULT_BREAKPOINTS[bp].widthPx}
-                  size={String(DEFAULT_BREAKPOINTS[bp].widthPx).length}
                   className="p-1 text-xs border-none rounded text-white text-right"
-                  style={{ backgroundColor: '#444444', width: 'auto' }}
+                  style={{ backgroundColor: '#444444', width: '80px' }}
                   readOnly
                 />
               </div>
@@ -181,9 +181,9 @@ export function BaseControls() {
                 </div>
               </div>
               
-              {/* Text Styles - only show for first breakpoint to avoid duplication */}
-              {bp === ORDERED_BREAKPOINTS.filter(b => activeBreakpoints.includes(b))[0] && doc.styles.map((style) => (
-                <div key={style.id} className="mt-2 p-3 bg-[#2C2C2C] rounded-lg shadow-[0px_1px_4px_0px_rgba(12,12,13,0.05)] inline-flex flex-col justify-start items-start gap-2 w-full">
+              {/* Text Styles - show for each breakpoint */}
+              {doc.styles.map((style) => (
+                <div key={`${style.id}-${bp}`} className="mt-2 p-3 bg-[#2C2C2C] rounded-lg shadow-[0px_1px_4px_0px_rgba(12,12,13,0.05)] inline-flex flex-col justify-start items-start gap-2 w-full">
                   <div className="self-stretch inline-flex justify-start items-center gap-2">
                     <input
                       type="text"
@@ -278,8 +278,6 @@ export function BaseControls() {
             </div>
           );
         })}
-        
-        {/* Add breakpoint button */}
         {availableBreakpoints.length > 0 && (
           <div className="flex-shrink-0">
             <div className="relative">
